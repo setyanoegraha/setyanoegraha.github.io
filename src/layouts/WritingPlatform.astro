@@ -314,7 +314,10 @@ const { repoName, repoLabel, branch, prefix, machines } = Astro.props;
         );
         buildToc();
         attachCopyButtons();
-        history.replaceState(null, "", `#${m.repo}/${m.prefix}${m.dir}`);
+        const targetHash = `#${m.repo}/${m.prefix}${m.dir}`;
+        if (location.hash !== targetHash) {
+          history.replaceState(history.state, "", targetHash);
+        }
       }
 
       function buildToc() {
@@ -412,10 +415,10 @@ const { repoName, repoLabel, branch, prefix, machines } = Astro.props;
       }
 
       function handleBack() {
-        if (location.hash) {
+        if (history.state?.fromIndex) {
           history.back();
         } else {
-          showIndex();
+          showIndex(true);
         }
       }
 
@@ -431,7 +434,7 @@ const { repoName, repoLabel, branch, prefix, machines } = Astro.props;
           a.addEventListener("click", (e) => {
             e.preventDefault();
             const targetHash = `#${a.dataset.repo}/${a.dataset.prefix ?? ""}${a.dataset.dir}`;
-            history.pushState({ machine: a.dataset.dir }, "", targetHash);
+            history.pushState({ fromIndex: true, machine: a.dataset.dir }, "", targetHash);
             openWriteup({
               repo: a.dataset.repo!,
               branch: a.dataset.branch!,

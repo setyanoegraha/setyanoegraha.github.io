@@ -22,6 +22,36 @@ export interface MilestoneDetail {
 
 export const milestones: MilestoneDetail[] = [
   {
+    slug: "offshore",
+    title: "Published Offshore on VulNyx",
+    date: "2026-11",
+    summary: "Hard-difficulty Linux target themed around offshore systems.",
+    lore: `I named this machine Offshore after remote infrastructure that sits behind separate layers and isolated networks. Most boxes live on a single flat host where every service runs on localhost, so I wanted to build a target where moving from one layer to the next actually changes where you sit.
+
+I built and tested this VM on VirtualBox. Download the archive below, import it into your lab network, and try mapping out the exposed services blind before opening the build notes.`,
+    playLinks: [
+      {
+        label: "Download VM on Proton Drive",
+        url: "https://drive.proton.me/urls/84XKZSYVD4#F6n5Eg7xd1pu",
+        external: true,
+      },
+    ],
+    spoiler: {
+      diagram: "/images/milestones/offshore-system.svg",
+      diagramHeight: 235,
+      diagramCaption: "From unauthenticated Apache Axis class loading (CVE-2026-90436) to runc container breakout (CVE-2024-21626).",
+      buildNotes: `I put a static nginx decoy on port 8080 and an Apache Axis 1.4 SOAP service on port 29080. The Axis portal leaves an unauthenticated endpoint open where SOAP faults process arbitrary Java class instantiations (CVE-2026-90436). Passing Spring Framework's ClassPathXmlApplicationContext pulls an external XML bean definition and spawns a root reverse shell inside a Docker container.
+
+Inside that container, a periodic runc healthcheck runs with its working directory set to /srv/axis-task. Because the host uses a runc build vulnerable to CVE-2024-21626, an internal file descriptor opened on /sys/fs/cgroup leaks into the spawned process (usually landing on fd 7 or 8, depending on open descriptors). Replacing /srv/axis-task with a symlink to /proc/self/fd/<fd> traverses back out through the leaked cgroup handle to the host filesystem, where root's SSH credentials sit.`,
+      writeupLinks: [
+        {
+          label: "Read full walkthrough",
+          url: "/writing/vulnyx#vulnyx-writeups/offshore",
+        },
+      ],
+    },
+  },
+  {
     slug: "ledger-machine",
     title: "Published Ledger on HackMyVM",
     date: "2026-10",
