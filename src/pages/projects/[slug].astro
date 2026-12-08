@@ -53,20 +53,28 @@ const htmlContent = marked.parse(project.content, { async: false });
 
     <div class="project-content" set:html={htmlContent} />
 
-    {project.screenshot && (
+    {[
+      ...(project.screenshot
+        ? [{
+            src: project.screenshot,
+            width: project.screenshotWidth ?? 1200,
+            height: project.screenshotHeight ?? 700,
+            caption: project.screenshotCaption,
+          }]
+        : []),
+      ...(project.extraScreenshots ?? []),
+    ].map((shot) => (
       <figure class="media-figure screenshot-figure">
         <img
-          src={project.screenshot}
-          alt={project.screenshotCaption ?? `${project.name} screenshot`}
-          width={project.screenshotWidth ?? 1200}
-          height={project.screenshotHeight ?? 700}
+          src={shot.src}
+          alt={shot.caption ?? `${project.name} screenshot`}
+          width={shot.width}
+          height={shot.height}
           loading="lazy"
         />
-        {project.screenshotCaption && (
-          <figcaption>{project.screenshotCaption}</figcaption>
-        )}
+        {shot.caption && <figcaption>{shot.caption}</figcaption>}
       </figure>
-    )}
+    ))}
 
     <div class="project-links">
       {project.links.map((link) => (

@@ -3,6 +3,13 @@ export interface ProjectLink {
   url: string;
 }
 
+export interface ProjectScreenshot {
+  src: string;
+  width: number;
+  height: number;
+  caption?: string;
+}
+
 export interface ProjectDetail {
   slug: string;
   name: string;
@@ -15,11 +22,52 @@ export interface ProjectDetail {
   screenshotWidth?: number;
   screenshotHeight?: number;
   screenshotCaption?: string;
+  extraScreenshots?: ProjectScreenshot[];
   links: ProjectLink[];
   content: string;
 }
 
 export const projects: ProjectDetail[] = [
+  {
+    slug: "openplc-factoryio-mcp",
+    name: "OpenPLC Editor and Factory I/O MCP",
+    date: "2026-12",
+    summary: "MCP server bridging OpenPLC v4 and Factory I/O 3D automation.",
+    diagram: "/images/projects/openplc-factoryio-mcp-system.svg",
+    diagramHeight: 260,
+    diagramCaption: "System flow between coding agents, OpenPLC v4, and Factory I/O over Modbus TCP",
+    screenshot: "/images/projects/openplc-factoryio-mcp-screen.png",
+    screenshotWidth: 1200,
+    screenshotHeight: 768,
+    screenshotCaption: "Automated warehouse crane storing and retrieving pallets inside Factory I/O",
+    extraScreenshots: [
+      {
+        src: "/images/projects/openplc-factoryio-mcp-ladder-screen.png",
+        width: 1888,
+        height: 1006,
+        caption: "Generated 62-rung ladder program inside OpenPLC Editor v4",
+      },
+    ],
+    links: [
+      {
+        label: "GitHub Repository",
+        url: "https://github.com/setyanoegraha/openplc-factoryio-mcp",
+      },
+    ],
+    content: `Writing PLC logic alongside a 3D factory simulator normally turns into slow, repetitive window switching. You draw ladder rungs in OpenPLC Editor, count coil and register offsets by hand, export and compile, start a runtime, map tags one by one inside Factory I/O, and switch windows just to see whether a conveyor stalled or a pusher missed a crate.
+
+I built OpenPLC Editor and Factory I/O MCP so an AI coding agent can close that loop end to end through 11 tools and 3 resources over standard input and output.
+
+## Bridging OpenPLC and 3D scenes
+
+Instead of asking a model to edit fragile XML or raw Modbus tables by hand, the server checks declarative ladder logic and Structured Text inputs and emits valid OpenPLC v4 project files. A single shared I/O contract keeps coil and holding register addresses aligned between the PLC program and the Factory I/O Modbus TCP driver configuration.
+
+On the simulation side, a scene builder puts together factory stations from 67 standard parts or clones existing templates with sensors and actuators already wired. Because OpenPLC Runtime runs inside a container to expose HTTPS upload on port 8443 and Modbus TCP on port 502 without host capability hurdles, the server can upload compiled programs, toggle execution, watch coil and register state over the live debug socket, read Factory I/O tags, and capture X11 screenshots of the running 3D floor.
+
+## Verified on real stations
+
+I tested the loop against two complete industrial stations from scratch: a 39-rung sorting line that routes crates by color and material, and a 62-rung, 54-slot automated warehouse crane running automatic pallet storage and manual retrieval in Factory I/O.`,
+  },
   {
     slug: "ledger",
     name: "Ledger",
